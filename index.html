@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Vinayak Grandhi — VLSI Design and Technology student at VIT Chennai. Interactive chip floorplan portfolio.">
+  <meta name="theme-color" content="#060a14">
+  <title>Vinayak Grandhi — VLSI Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <!-- Minimal top bar (always available on mobile; subtle status bar on desktop) -->
+  <header class="topbar" id="topbar">
+    <button type="button" class="brand" id="brandHomeBtn" aria-label="Return to chip floorplan home">
+      <span class="brand-pin" aria-hidden="true"></span>
+      <span class="brand-name">VINAYAK GRANDHI</span>
+      <span class="brand-tag mono">VG-29</span>
+    </button>
+
+    <p class="topbar-hint mono" aria-hidden="true">
+      <span class="hint-dot"></span>
+      <span>KEYS 1–4 JUMP · ESC RETURN</span>
+    </p>
+
+    <button
+      type="button"
+      class="menu-toggle mono"
+      id="menuToggle"
+      aria-expanded="false"
+      aria-controls="mobileMenu"
+      aria-label="Toggle navigation menu"
+    >
+      <span class="menu-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span>MENU</span>
+    </button>
+  </header>
+
+  <!-- Simple mobile navigation drawer -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" hidden>
+    <a href="#about" data-nav="about">
+      <span class="mono menu-idx">01</span>
+      <span>About</span>
+      <span class="mono menu-macro">BIO_CORE</span>
+    </a>
+    <a href="#project" data-nav="project">
+      <span class="mono menu-idx">02</span>
+      <span>Project</span>
+      <span class="mono menu-macro">KWS_ACCEL</span>
+    </a>
+    <a href="#skills" data-nav="skills">
+      <span class="mono menu-idx">03</span>
+      <span>Skills</span>
+      <span class="mono menu-macro">TOOLCHAIN</span>
+    </a>
+    <a href="#contact" data-nav="contact">
+      <span class="mono menu-idx">04</span>
+      <span>Contact</span>
+      <span class="mono menu-macro">IO_PORT</span>
+    </a>
+    <a class="mobile-menu-ext" href="https://github.com/vinayaksj-dotcom" target="_blank" rel="noopener noreferrer">
+      <span class="mono menu-idx">IO</span>
+      <span>GitHub Profile</span>
+      <span class="mono menu-macro">↗</span>
+    </a>
+  </nav>
+
+  <main id="mainContent" class="app-shell">
+    <!-- ==================== DESKTOP CHIP FLOORPLAN ==================== -->
+    <section class="chip-stage" id="chipStage" aria-label="Interactive chip floorplan">
+      <div class="chip-camera" id="chipCamera">
+        <svg
+          class="chip-svg"
+          id="chipSvg"
+          viewBox="0 0 1280 780"
+          role="img"
+          aria-labelledby="floorplanTitle floorplanDesc"
+        >
+          <title id="floorplanTitle">Vinayak Grandhi chip floorplan</title>
+          <desc id="floorplanDesc">
+            A top-down silicon floorplan with Vinayak Grandhi in the center, four clickable macro blocks (About, Project, Skills, Contact), decorative bond pads around the edges, and an interactive GitHub pad on the right edge.
+          </desc>
+
+          <defs>
+            <!-- Faint silicon macro hatch pattern -->
+            <pattern id="macroGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+              <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#1e2d45" stroke-width="0.7" opacity="0.65"/>
+            </pattern>
+            <!-- Soft cyan signal glow -->
+            <filter id="pulseGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="2.2" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+            <!-- Subtle copper highlight -->
+            <linearGradient id="padCopper" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c98b55"/>
+              <stop offset="50%" stop-color="#a56639"/>
+              <stop offset="100%" stop-color="#7c4a27"/>
+            </linearGradient>
+            <linearGradient id="padActive" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e3a46b"/>
+              <stop offset="100%" stop-color="#b4703e"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Outer corner fiducials (die alignment marks) -->
+          <g class="fiducials" stroke="#2c3d59" stroke-width="1.2" fill="none" aria-hidden="true">
+            <path d="M 118 52 L 138 52 M 128 42 L 128 62"/>
+            <circle cx="128" cy="52" r="5"/>
+            <path d="M 1142 52 L 1162 52 M 1152 42 L 1152 62"/>
+            <circle cx="1152" cy="52" r="5"/>
+            <path d="M 118 728 L 138 728 M 128 718 L 128 738"/>
+            <circle cx="128" cy="728" r="5"/>
+            <path d="M 1142 728 L 1162 728 M 1152 718 L 1152 738"/>
+            <circle cx="1152" cy="728" r="5"/>
+          </g>
+
+          <!-- Die substrate & seal ring -->
+          <rect class="die-body" x="152" y="82" width="976" height="616" rx="10"/>
+          <rect class="die-seal" x="164" y="94" width="952" height="592" rx="6"/>
+          <rect class="die-core-ring" x="180" y="110" width="920" height="560" rx="3"/>
+
+          <!-- Pin 1 bevel / orientation dot -->
+          <g class="pin-one" aria-hidden="true">
+            <polygon points="152,82 178,82 152,108" fill="#c98b55" opacity="0.55"/>
+            <circle cx="195" cy="125" r="4" fill="#67e8f9" opacity="0.8"/>
+            <text x="206" y="129" class="svg-micro">PIN 1</text>
+          </g>
+
+          <!-- Decorative copper bond pads (populated cleanly via JS for symmetry & clean markup) -->
+          <g id="decorativePads" class="decorative-pads" aria-hidden="true"></g>
+
+          <!-- Interactive GitHub pad on the right edge -->
+          <a
+            href="https://github.com/vinayaksj-dotcom"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gh-pad"
+            id="githubPad"
+            aria-label="Open Vinayak Grandhi's GitHub profile in a new tab"
+          >
+            <!-- Pad body & inner bond contact -->
+            <rect class="gh-pad-halo" x="1126" y="358" width="38" height="64" rx="4"/>
+            <rect class="gh-pad-rect" x="1132" y="364" width="26" height="52" rx="2"/>
+            <rect class="gh-pad-inner" x="1137" y="370" width="16" height="40" rx="1"/>
+            <!-- Small cyan link indicator dot -->
+            <circle class="gh-pad-led" cx="1145" cy="390" r="3.5"/>
+            <!-- Clean label beside the pad -->
+            <text x="1170" y="386" class="gh-pad-label">GITHUB</text>
+            <text x="1170" y="402" class="gh-pad-sub">IO · LINK ↗</text>
+          </a>
+
+          <!-- Copper metal routing traces -->
+          <g class="traces" aria-hidden="true">
+            <!-- Base copper traces -->
+            <g class="trace-base">
+              <!-- ABOUT <-> HUB -->
+              <path data-route="about" d="M 335 292 L 335 358 L 496 358"/>
+              <path data-route="about" d="M 355 292 L 355 342 L 496 342"/>
+
+              <!-- PROJECT <-> HUB -->
+              <path data-route="project" d="M 945 292 L 945 358 L 784 358"/>
+              <path data-route="project" d="M 925 292 L 925 342 L 784 342"/>
+
+              <!-- SKILLS <-> HUB -->
+              <path data-route="skills" d="M 335 488 L 335 422 L 496 422"/>
+              <path data-route="skills" d="M 355 488 L 355 438 L 496 438"/>
+
+              <!-- CONTACT <-> HUB -->
+              <path data-route="contact" d="M 945 488 L 945 422 L 784 422"/>
+              <path data-route="contact" d="M 925 488 L 925 438 L 784 438"/>
+
+              <!-- Top bus: ABOUT <-> PROJECT + vertical tap to HUB -->
+              <path data-route="about project" d="M 458 198 L 822 198"/>
+              <path data-route="about project" d="M 458 214 L 822 214"/>
+              <path data-route="about project" d="M 640 214 L 640 316"/>
+
+              <!-- Bottom bus: SKILLS <-> CONTACT + vertical tap to HUB -->
+              <path data-route="skills contact" d="M 458 566 L 822 566"/>
+              <path data-route="skills contact" d="M 458 582 L 822 582"/>
+              <path data-route="skills contact" d="M 640 566 L 640 464"/>
+
+              <!-- Left outer channel: ABOUT <-> SKILLS -->
+              <path data-route="about skills" d="M 212 246 L 194 246 L 194 534 L 212 534"/>
+
+              <!-- Right outer channel: PROJECT <-> CONTACT -->
+              <path data-route="project contact" d="M 1068 246 L 1086 246 L 1086 534 L 1068 534"/>
+
+              <!-- HUB -> GITHUB PAD bus -->
+              <path data-route="contact github" d="M 784 390 L 1132 390"/>
+              <!-- CONTACT -> GITHUB PAD branch -->
+              <path data-route="contact github" d="M 1068 518 L 1098 518 L 1098 406 L 1132 406"/>
+            </g>
+
+            <!-- Soft cyan moving signal pulses (GPU stroke-dashoffset animation; paused under reduced motion) -->
+            <g class="trace-pulses" filter="url(#pulseGlow)">
+              <path class="pulse p1" data-route="about" pathLength="100" d="M 335 292 L 335 358 L 496 358"/>
+              <path class="pulse p2" data-route="project" pathLength="100" d="M 784 358 L 945 358 L 945 292"/>
+              <path class="pulse p3" data-route="skills" pathLength="100" d="M 496 422 L 335 422 L 335 488"/>
+              <path class="pulse p4" data-route="contact" pathLength="100" d="M 945 488 L 945 422 L 784 422"/>
+              <path class="pulse p5" data-route="about project" pathLength="100" d="M 458 198 L 822 198"/>
+              <path class="pulse p6" data-route="skills contact" pathLength="100" d="M 822 582 L 458 582"/>
+              <path class="pulse p7" data-route="contact github" pathLength="100" d="M 784 390 L 1132 390"/>
+              <path class="pulse p8" data-route="about skills" pathLength="100" d="M 212 246 L 194 246 L 194 534 L 212 534"/>
+            </g>
+
+            <!-- Copper via dots at key bends & T-junctions -->
+            <g class="vias">
+              <circle cx="335" cy="358" r="3.4"/>
+              <circle cx="355" cy="342" r="3"/>
+              <circle cx="945" cy="358" r="3.4"/>
+              <circle cx="925" cy="342" r="3"/>
+              <circle cx="335" cy="422" r="3.4"/>
+              <circle cx="355" cy="438" r="3"/>
+              <circle cx="945" cy="422" r="3.4"/>
+              <circle cx="925" cy="438" r="3"/>
+              <circle cx="640" cy="214" r="3.8"/>
+              <circle cx="640" cy="566" r="3.8"/>
+              <circle cx="194" cy="246" r="3"/>
+              <circle cx="194" cy="534" r="3"/>
+              <circle cx="1086" cy="246" r="3"/>
+              <circle cx="1086" cy="534" r="3"/>
+              <circle cx="1098" cy="518" r="3"/>
+              <circle cx="1098" cy="406" r="3.2"/>
+            </g>
+          </g>
+
+          <!-- Faint die rail markings -->
+          <g class="die-markings" aria-hidden="true">
+            <text x="640" y="131" text-anchor="middle" class="svg-micro">FLOORPLAN · TOP VIEW</text>
+            <text x="640" y="655" text-anchor="middle" class="svg-micro">VINAYAKSJ-DOTCOM.GITHUB.IO</text>
+          </g>
+
+          <!-- Center Core Hub: Name -->
+          <g class="core-hub" aria-hidden="true">
+            <polygon
+              class="core-hub-bg"
+              points="510,316 770,316 784,330 784,450 770,464 510,464 496,450 496,330"
+            />
+            <polygon
+              class="core-hub-inner"
+              points="516,324 764,324 776,336 776,444 764,456 516,456 504,444 504,336"
+            />
+            <text x="640" y="349" text-anchor="middle" class="hub-eyebrow">CORE · DIE VG-29</text>
+            <text x="640" y="384" text-anchor="middle" class="hub-name">VINAYAK</text>
+            <text x="640" y="410" text-anchor="middle" class="hub-name">GRANDHI</text>
+            <text x="640" y="432" text-anchor="middle" class="hub-sub">VLSI Design &amp; Technology</text>
+            <text x="640" y="447" text-anchor="middle" class="hub-sub-dim">VIT Chennai · B.Tech ’29</text>
+          </g>
+
+          <!-- ========= 4 INTERACTIVE MACRO BLOCKS ========= -->
+
+          <!-- 01: ABOUT -->
+          <g
+            class="macro-block"
+            data-section="about"
+            data-cx="335"
+            data-cy="215"
+            role="button"
+            tabindex="0"
+            aria-label="Open About section"
+            aria-keyshortcuts="1"
+          >
+            <rect class="block-shadow" x="216" y="142" width="246" height="154" rx="5"/>
+            <rect class="block-bg" x="212" y="138" width="246" height="154" rx="5"/>
+            <rect class="block-grid" x="212" y="138" width="246" height="154" rx="5" fill="url(#macroGrid)"/>
+            <rect class="block-bar" x="212" y="138" width="246" height="4" rx="2"/>
+            <!-- Small internal pin stub details -->
+            <rect class="block-cell" x="394" y="158" width="44" height="20" rx="2"/>
+            <text x="416" y="172" text-anchor="middle" class="cell-code">01</text>
+
+            <text x="232" y="172" class="block-macro">BIO_CORE</text>
+            <text x="232" y="216" class="block-title">About</text>
+            <text x="232" y="242" class="block-sub">2nd-year B.Tech · VIT Chennai</text>
+            <text x="232" y="271" class="block-cta">ZOOM IN →</text>
+          </g>
+
+          <!-- 02: PROJECT -->
+          <g
+            class="macro-block"
+            data-section="project"
+            data-cx="945"
+            data-cy="215"
+            role="button"
+            tabindex="0"
+            aria-label="Open Project section: keyword-spotting-fpga"
+            aria-keyshortcuts="2"
+          >
+            <rect class="block-shadow" x="826" y="142" width="246" height="154" rx="5"/>
+            <rect class="block-bg" x="822" y="138" width="246" height="154" rx="5"/>
+            <rect class="block-grid" x="822" y="138" width="246" height="154" rx="5" fill="url(#macroGrid)"/>
+            <rect class="block-bar" x="822" y="138" width="246" height="4" rx="2"/>
+            <rect class="block-cell" x="1004" y="158" width="44" height="20" rx="2"/>
+            <text x="1026" y="172" text-anchor="middle" class="cell-code">02</text>
+
+            <text x="842" y="172" class="block-macro">KWS_ACCEL</text>
+            <text x="842" y="216" class="block-title">Project</text>
+            <text x="842" y="242" class="block-sub">keyword-spotting-fpga</text>
+            <text x="842" y="271" class="block-cta">ZOOM IN →</text>
+          </g>
+
+          <!-- 03: SKILLS -->
+          <g
+            class="macro-block"
+            data-section="skills"
+            data-cx="335"
+            data-cy="565"
+            role="button"
+            tabindex="0"
+            aria-label="Open Skills section"
+            aria-keyshortcuts="3"
+          >
+            <rect class="block-shadow" x="216" y="492" width="246" height="154" rx="5"/>
+            <rect class="block-bg" x="212" y="488" width="246" height="154" rx="5"/>
+            <rect class="block-grid" x="212" y="488" width="246" height="154" rx="5" fill="url(#macroGrid)"/>
+            <rect class="block-bar" x="212" y="488" width="246" height="4" rx="2"/>
+            <rect class="block-cell" x="394" y="508" width="44" height="20" rx="2"/>
+            <text x="416" y="522" text-anchor="middle" class="cell-code">03</text>
+
+            <text x="232" y="522" class="block-macro">TOOLCHAIN</text>
+            <text x="232" y="566" class="block-title">Skills</text>
+            <text x="232" y="592" class="block-sub">HDL, EDA, Python &amp; TFLite</text>
+            <text x="232" y="621" class="block-cta">ZOOM IN →</text>
+          </g>
+
+          <!-- 04: CONTACT -->
+          <g
+            class="macro-block"
+            data-section="contact"
+            data-cx="945"
+            data-cy="565"
+            role="button"
+            tabindex="0"
+            aria-label="Open Contact section"
+            aria-keyshortcuts="4"
+          >
+            <rect class="block-shadow" x="826" y="492" width="246" height="154" rx="5"/>
+            <rect class="block-bg" x="822" y="488" width="246" height="154" rx="5"/>
+            <rect class="block-grid" x="822" y="488" width="246" height="154" rx="5" fill="url(#macroGrid)"/>
+            <rect class="block-bar" x="822" y="488" width="246" height="4" rx="2"/>
+            <rect class="block-cell" x="1004" y="508" width="44" height="20" rx="2"/>
+            <text x="1026" y="522" text-anchor="middle" class="cell-code">04</text>
+
+            <text x="842" y="522" class="block-macro">IO_PORT</text>
+            <text x="842" y="566" class="block-title">Contact</text>
+            <text x="842" y="592" class="block-sub">GitHub profile</text>
+            <text x="842" y="621" class="block-cta">ZOOM IN →</text>
+          </g>
+        </svg>
+      </div>
+      <p class="stage-caption mono" aria-hidden="true">CLICK A BLOCK TO ZOOM · CLICK GITHUB PAD TO VISIT PROFILE</p>
+    </section>
+
+    <!-- ==================== MOBILE STACKED FLOORPLAN ==================== -->
+    <section class="mobile-floorplan" id="mobileFloorplan" aria-label="Portfolio sections">
+      <div class="mobile-die-card">
+        <div class="mobile-die-meta mono">
+          <span class="pin-dot" aria-hidden="true"></span>
+          <span>DIE · VG-29 · TOP VIEW</span>
+        </div>
+        <h1>Vinayak Grandhi</h1>
+        <p class="mobile-die-sub">VLSI Design &amp; Technology · VIT Chennai · B.Tech ’29</p>
+      </div>
+
+      <div class="mobile-bus" role="list">
+        <button type="button" class="mobile-block" data-section="about" role="listitem">
+          <span class="mobile-block-top mono">
+            <span>BIO_CORE</span>
+            <span class="mobile-num">01</span>
+          </span>
+          <span class="mobile-block-title">About</span>
+          <span class="mobile-block-desc">2nd-year B.Tech student at VIT Chennai</span>
+        </button>
+
+        <button type="button" class="mobile-block" data-section="project" role="listitem">
+          <span class="mobile-block-top mono">
+            <span>KWS_ACCEL</span>
+            <span class="mobile-num">02</span>
+          </span>
+          <span class="mobile-block-title">Project</span>
+          <span class="mobile-block-desc">keyword-spotting-fpga</span>
+        </button>
+
+        <button type="button" class="mobile-block" data-section="skills" role="listitem">
+          <span class="mobile-block-top mono">
+            <span>TOOLCHAIN</span>
+            <span class="mobile-num">03</span>
+          </span>
+          <span class="mobile-block-title">Skills</span>
+          <span class="mobile-block-desc">HDL, EDA, Python &amp; TFLite</span>
+        </button>
+
+        <button type="button" class="mobile-block" data-section="contact" role="listitem">
+          <span class="mobile-block-top mono">
+            <span>IO_PORT</span>
+            <span class="mobile-num">04</span>
+          </span>
+          <span class="mobile-block-title">Contact</span>
+          <span class="mobile-block-desc">GitHub profile</span>
+        </button>
+      </div>
+
+      <a
+        class="mobile-gh-pad"
+        href="https://github.com/vinayaksj-dotcom"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="mobile-gh-left">
+          <span class="mono mobile-gh-label">IO PAD · GITHUB</span>
+          <span class="mobile-gh-url">github.com/vinayaksj-dotcom</span>
+        </span>
+        <span class="mono mobile-gh-arrow" aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <!-- ==================== ZOOMED SECTION VIEW OVERLAY ==================== -->
+    <div
+      class="section-overlay"
+      id="sectionOverlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="title-about"
+      hidden
+    >
+      <div class="overlay-backdrop" id="overlayBackdrop" aria-hidden="true"></div>
+      <div class="overlay-sheet" id="overlaySheet">
+        <div class="overlay-bar">
+          <button type="button" class="back-btn mono" id="backToDieBtn">
+            <span aria-hidden="true">←</span>
+            <span>Floorplan</span>
+          </button>
+
+          <div class="breadcrumb mono" id="overlayBreadcrumb" aria-hidden="true">
+            <span>DIE</span>
+            <span>/</span>
+            <span id="crumbMacro">BIO_CORE</span>
+          </div>
+
+          <div class="overlay-pager">
+            <button type="button" class="pager-btn mono" id="prevSectionBtn" aria-label="Previous section">← Prev</button>
+            <button type="button" class="pager-btn mono" id="nextSectionBtn" aria-label="Next section">Next →</button>
+          </div>
+        </div>
+
+        <div class="overlay-body" id="overlayBody">
+          <!-- ===== ABOUT ===== -->
+          <article class="detail-panel" id="panel-about" data-panel="about" hidden>
+            <div class="panel-header">
+              <p class="panel-eyebrow mono">BLOCK 01 · BIO_CORE</p>
+              <h2 id="title-about">About</h2>
+            </div>
+
+            <div class="about-grid">
+              <div class="about-copy">
+                <p class="lead">
+                  I’m <strong>Vinayak Grandhi</strong>, a second-year B.Tech student studying
+                  <strong>VLSI Design and Technology</strong> at <strong>VIT Chennai</strong>, graduating in <strong>2029</strong>.
+                </p>
+                <p>
+                  Right now I’m leaning toward <strong>RTL design (digital front-end VLSI)</strong> and
+                  <strong>computer architecture</strong>, though I’m still exploring and not locked into one area yet.
+                </p>
+                <p>
+                  My current public project looks at taking a small keyword-spotting audio model through
+                  quantization and quantization-aware training in TensorFlow Lite, with the goal of shrinking
+                  it enough to fit in on-chip memory and implement it in Verilog.
+                </p>
+              </div>
+
+              <aside class="spec-card" aria-label="Profile summary">
+                <p class="spec-card-title mono">DIE SUMMARY</p>
+                <dl class="spec-list">
+                  <div>
+                    <dt class="mono">NAME</dt>
+                    <dd>Vinayak Grandhi</dd>
+                  </div>
+                  <div>
+                    <dt class="mono">DEGREE</dt>
+                    <dd>B.Tech, VLSI Design and Technology</dd>
+                  </div>
+                  <div>
+                    <dt class="mono">INSTITUTE</dt>
+                    <dd>VIT Chennai</dd>
+                  </div>
+                  <div>
+                    <dt class="mono">CLASS OF</dt>
+                    <dd>2029 (2nd Year)</dd>
+                  </div>
+                  <div>
+                    <dt class="mono">INTERESTS</dt>
+                    <dd>RTL design &amp; computer architecture (exploring)</dd>
+                  </div>
+                </dl>
+              </aside>
+            </div>
+          </article>
+
+          <!-- ===== PROJECT ===== -->
+          <article class="detail-panel" id="panel-project" data-panel="project" hidden>
+            <div class="panel-header panel-header-split">
+              <div>
+                <p class="panel-eyebrow mono">BLOCK 02 · KWS_ACCEL</p>
+                <h2 id="title-project">Project</h2>
+              </div>
+              <a
+                class="btn-primary"
+                href="https://github.com/vinayaksj-dotcom/keyword-spotting-fpga"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>View on GitHub</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="project-card">
+              <div class="project-head">
+                <div>
+                  <h3 class="project-name mono">keyword-spotting-fpga</h3>
+                  <p class="project-tagline">
+                    Quantizing an 8-word keyword spotting CNN toward a future Verilog implementation.
+                  </p>
+                </div>
+                <span class="status-badge mono">In Progress · Quantization &amp; QAT</span>
+              </div>
+
+              <p class="project-summary">
+                Built from TensorFlow’s “Simple audio recognition” tutorial and trained on the
+                <strong>Google Speech Commands (mini)</strong> dataset (8,000 single-channel 16 kHz WAV clips across 8 commands:
+                <code>down</code>, <code>go</code>, <code>left</code>, <code>no</code>, <code>right</code>, <code>stop</code>, <code>up</code>, <code>yes</code>;
+                split 6,400 train and 1,600 sharded into validation and test sets).
+                Currently the repository covers model training, post-training INT8 quantization, and quantization-aware training (QAT)—no Verilog RTL has been added yet.
+              </p>
+
+              <!-- Pipeline diagram reflecting the actual notebook stages -->
+              <div class="pipeline" aria-label="Current workflow pipeline">
+                <div class="pipe-step">
+                  <span class="pipe-k mono">INPUT</span>
+                  <span class="pipe-v">16 kHz WAV (1 s)</span>
+                </div>
+                <span class="pipe-arrow mono" aria-hidden="true">→</span>
+                <div class="pipe-step">
+                  <span class="pipe-k mono">STFT</span>
+                  <span class="pipe-v">frame 255 / step 128</span>
+                </div>
+                <span class="pipe-arrow mono" aria-hidden="true">→</span>
+                <div class="pipe-step">
+                  <span class="pipe-k mono">PREPROCESS</span>
+                  <span class="pipe-v">Resize 32×32 · Norm</span>
+                </div>
+                <span class="pipe-arrow mono" aria-hidden="true">→</span>
+                <div class="pipe-step">
+                  <span class="pipe-k mono">MODEL</span>
+                  <span class="pipe-v">CNN · 1.63M params</span>
+                </div>
+                <span class="pipe-arrow mono" aria-hidden="true">→</span>
+                <div class="pipe-step">
+                  <span class="pipe-k mono">EXPORT</span>
+                  <span class="pipe-v">PTQ / QAT TFLite</span>
+                </div>
+                <span class="pipe-arrow mono" aria-hidden="true">→</span>
+                <div class="pipe-step pipe-step-next">
+                  <span class="pipe-k mono">NEXT</span>
+                  <span class="pipe-v">Shrink + Verilog</span>
+                </div>
+              </div>
+
+              <!-- Architecture & Bottleneck -->
+              <div class="project-cols">
+                <div class="sub-box">
+                  <p class="sub-box-title mono">MODEL ARCHITECTURE (NOTEBOOK)</p>
+                  <p class="sub-box-text">
+                    <code>Conv2D(32, 3)</code> → <code>Conv2D(64, 3)</code> → <code>MaxPooling2D</code> →
+                    <code>Dropout(0.25)</code> → <code>Flatten (12,544)</code> → <code>Dense(128)</code> →
+                    <code>Dropout(0.5)</code> → <code>Dense(8)</code>.
+                  </p>
+                  <p class="sub-box-text">
+                    Total parameters: <strong>1,625,611</strong> (~6.20 MB float32; 1,625,821 after QAT wrappers).
+                  </p>
+                </div>
+
+                <div class="sub-box sub-box-warn">
+                  <p class="sub-box-title mono">CURRENT BOTTLENECK &amp; NEXT STEP</p>
+                  <p class="sub-box-text">
+                    The <code>Dense(128)</code> layer alone holds <strong>1,605,760 parameters</strong> (~98.8% of the model),
+                    making it too large for on-chip BRAM. Next planned step from the README: shrink the architecture first,
+                    then write the Verilog implementation.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Results table from README & notebook output -->
+              <div class="table-wrap">
+                <p class="sub-box-title mono table-label">TEST ACCURACY (8 COMMANDS · README &amp; NOTEBOOK OUTPUTS)</p>
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Model Variant</th>
+                      <th scope="col">Test Accuracy</th>
+                      <th scope="col">Recorded Details</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Float32 (10 epochs)</td>
+                      <td class="mono val-strong">84.0%</td>
+                      <td>Notebook output: <code>0.8413</code> (loss <code>0.5030</code>); Adam + EarlyStopping (patience 2).</td>
+                    </tr>
+                    <tr>
+                      <td>Float32 (20 epochs)</td>
+                      <td class="mono">83.7%</td>
+                      <td>Logged in README — no gain over 10 epochs.</td>
+                    </tr>
+                    <tr>
+                      <td>Post-training INT8</td>
+                      <td class="mono">74–80%</td>
+                      <td>
+                        README notes accuracy dropped with more calibration clips (100 → 76.8%, 320 → 68.4%, 1,280 → 67.2%;
+                        500 random clips after 20 epochs → 67.5% — cause not yet understood).
+                        Notebook run (100 clips): <code>0.7620</code>, <code>1,597.55 KB</code>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>QAT (Conv2D / Dense, 4 epochs)</td>
+                      <td class="mono val-accent">83.2%</td>
+                      <td>
+                        Notebook output: <code>0.8317</code>. Saved as <code>kws_qat_int8.tflite</code>
+                        (<code>1,595.30 KB</code>; exported file reports <code>float32</code> input/output tensors).
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Files actually present in the repository -->
+              <div class="repo-files">
+                <p class="sub-box-title mono">FILES IN REPOSITORY</p>
+                <ul class="file-list mono">
+                  <li>
+                    <span class="file-name">README.md</span>
+                    <span class="file-desc">Experiment notes, accuracy log &amp; next steps</span>
+                  </li>
+                  <li>
+                    <span class="file-name">keyword_spotting_accelerator.ipynb</span>
+                    <span class="file-desc">Colab notebook (training, PTQ INT8 &amp; QAT; requires tf_keras + TF_USE_LEGACY_KERAS=1)</span>
+                  </li>
+                  <li>
+                    <span class="file-name">kws_qat_int8.tflite</span>
+                    <span class="file-desc">Exported QAT TFLite model (1,595.30 KB)</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Clean expansion slot so the section looks intentional and complete with room to grow -->
+            <div class="reserved-slot" aria-label="Future project slot">
+              <div class="reserved-meta mono">
+                <span>SLOT_02 · UNALLOCATED</span>
+                <span>FUTURE MACRO</span>
+              </div>
+              <p class="reserved-text">
+                Space reserved on the die for future RTL, verification, and architecture projects.
+              </p>
+            </div>
+          </article>
+
+          <!-- ===== SKILLS ===== -->
+          <article class="detail-panel" id="panel-skills" data-panel="skills" hidden>
+            <div class="panel-header">
+              <p class="panel-eyebrow mono">BLOCK 03 · TOOLCHAIN</p>
+              <h2 id="title-skills">Skills</h2>
+            </div>
+
+            <div class="skills-grid">
+              <section class="skill-group">
+                <p class="skill-group-head mono">LANGUAGES</p>
+                <ul class="chip-list">
+                  <li>Verilog</li>
+                  <li>Python</li>
+                  <li>MATLAB</li>
+                  <li>Java</li>
+                </ul>
+              </section>
+
+              <section class="skill-group">
+                <p class="skill-group-head mono">EDA &amp; DEVELOPMENT TOOLS</p>
+                <ul class="chip-list">
+                  <li>Icarus Verilog</li>
+                  <li>GTKWave</li>
+                  <li>Vivado</li>
+                  <li>EDA Playground</li>
+                  <li>LTspice</li>
+                  <li>Cadence Virtuoso</li>
+                  <li>Sentaurus TCAD</li>
+                  <li>VS Code</li>
+                  <li>Git / GitHub</li>
+                </ul>
+              </section>
+
+              <section class="skill-group skill-group-wide">
+                <p class="skill-group-head mono">ML, QUANTIZATION &amp; DATA (FROM REPOSITORY)</p>
+                <ul class="chip-list">
+                  <li>Jupyter Notebook</li>
+                  <li>Google Colab</li>
+                  <li>TensorFlow / Keras (tf.keras, tf_keras)</li>
+                  <li>TensorFlow Lite (TFLite)</li>
+                  <li>Post-Training INT8 Quantization</li>
+                  <li>Quantization-Aware Training (QAT)</li>
+                  <li>tensorflow_model_optimization</li>
+                  <li>NumPy</li>
+                  <li>Matplotlib</li>
+                  <li>Seaborn</li>
+                  <li>STFT Preprocessing (tf.signal.stft)</li>
+                  <li>Google Speech Commands Dataset</li>
+                </ul>
+              </section>
+            </div>
+          </article>
+
+          <!-- ===== CONTACT ===== -->
+          <article class="detail-panel" id="panel-contact" data-panel="contact" hidden>
+            <div class="panel-header">
+              <p class="panel-eyebrow mono">BLOCK 04 · IO_PORT</p>
+              <h2 id="title-contact">Contact</h2>
+            </div>
+
+            <p class="contact-intro">
+              The best place to reach my work right now is GitHub.
+            </p>
+
+            <div class="contact-card">
+              <div class="contact-card-meta">
+                <span class="mono contact-tag">PRIMARY I/O · ACTIVE</span>
+                <h3 class="contact-name">GitHub</h3>
+                <p class="mono contact-handle">github.com/vinayaksj-dotcom</p>
+              </div>
+              <div class="contact-actions">
+                <a
+                  class="btn-primary"
+                  href="https://github.com/vinayaksj-dotcom"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Open GitHub</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <button
+                  type="button"
+                  class="btn-secondary mono"
+                  id="copyGithubBtn"
+                  data-copy="https://github.com/vinayaksj-dotcom"
+                >
+                  Copy URL
+                </button>
+              </div>
+            </div>
+            <p class="copy-status mono" id="copyStatus" role="status" aria-live="polite"></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
